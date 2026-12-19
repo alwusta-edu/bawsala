@@ -10,7 +10,7 @@ function pdfPages(pg,lk){const enc=new TextEncoder(),parts=[],offs=[];let n=0;co
 window.prtAns2=async function(m,btn){if(!m)return;const lab=btn?btn.textContent:'';if(btn)btn.textContent='⏳ جاري التجهيز…';
  try{const c=m.cloneNode(true);c.querySelectorAll('.nav,.qs,.rel,button,.shb,.shx,input,.fb,script,img,.afimg,.ckh,.ckp').forEach(e=>e.remove());c.querySelectorAll('.cki span').forEach(e=>e.insertAdjacentText('afterbegin','☐ '));c.querySelectorAll('.rate>div').forEach(e=>{const b=e.querySelector('b');const t=b?b.textContent:'';if(b)b.remove();const r=e.textContent.trim();e.textContent=(t?t+' : ':'')+r;e.style.display='block';});
  const hold=document.createElement('div');hold.style.cssText='position:fixed;left:-9999px;top:0;width:360px';hold.appendChild(c);document.body.appendChild(hold);
- const ttl=(c.querySelector('h3')||{}).innerText||'';const h3=c.querySelector('h3');if(h3)h3.remove();
+ const fb0=m.querySelector('.favb');const ttl=(c.querySelector('h3')||{}).innerText||(fb0&&fb0.dataset.fn)||'';const h3=c.querySelector('h3');if(h3)h3.remove();
  c.querySelectorAll('li').forEach(li=>li.insertAdjacentText('afterbegin','• '));c.querySelectorAll('.lbl,h4,.via b').forEach(e=>e.insertAdjacentText('afterbegin','§'));c.querySelectorAll('td,th').forEach(t=>t.insertAdjacentText('beforeend',' | '));
  const lines=c.innerText.split('\n').map(t=>t.replace(/\s*\|\s*$/,'').replace(/\s+/g,' ').trim()).filter(Boolean);hold.remove();
  const S=2,PW=595.32*S,PH=841.92*S,M=46*S,MW=PW-2*M,FF='"Geeza Pro","Noto Naskh Arabic",Tahoma,Arial,sans-serif';
