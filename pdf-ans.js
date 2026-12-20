@@ -21,7 +21,7 @@ window.prtAns2=async function(m,btn){if(!m)return;const lab=btn?btn.textContent:
   const gl=x.createLinearGradient(0,0,PW,0);gl.addColorStop(0,'#8a6a2a');gl.addColorStop(.5,'#e2c27a');gl.addColorStop(1,'#8a6a2a');x.fillStyle=gl;x.fillRect(0,HB,PW,3.5*S);
   const cx=PW-M-26*S,cy=HB/2,R=24*S;x.strokeStyle='#d9b46a';x.lineWidth=1.6*S;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.globalAlpha=.5;x.strokeStyle='#fff';x.lineWidth=.8*S;x.setLineDash([1.4*S,2.6*S]);x.beginPath();x.arc(cx,cy,R*.78,0,7);x.stroke();x.setLineDash([]);x.globalAlpha=1;
   x.fillStyle='#e2c27a';x.beginPath();x.moveTo(cx,cy-R*.72);x.lineTo(cx+R*.2,cy);x.lineTo(cx-R*.2,cy);x.fill();x.fillStyle='#ffffff';x.beginPath();x.moveTo(cx,cy+R*.72);x.lineTo(cx+R*.2,cy);x.lineTo(cx-R*.2,cy);x.fill();x.fillStyle='#071c2a';x.beginPath();x.arc(cx,cy,R*.09,0,7);x.fill();
-  x.direction='rtl';x.textAlign='right';const tx=cx-R-14*S;x.font=`800 ${22*S}px ${FF}`;x.fillStyle='#ffffff';const w1=x.measureText('بوصلة ').width;x.fillText('بوصلة ',tx,cy-2*S);x.fillStyle='#e2c27a';x.fillText('الموارد البشرية',tx-w1,cy-2*S);
+  x.direction='rtl';x.textAlign='right';const tx=cx-R-14*S;x.font=`800 ${22*S}px ${FF}`;x.fillStyle='#ffffff';const w1=x.measureText('نافذة ').width;x.fillText('نافذة ',tx,cy-2*S);x.fillStyle='#e2c27a';x.fillText('الموارد البشرية',tx-w1,cy-2*S);
   x.fillStyle='rgba(255,255,255,.85)';x.font=`500 ${10.5*S}px ${FF}`;x.fillText('المديرية العامة للتعليم بمحافظة الوسطى',tx,cy+20*S);
   x.textAlign='left';x.direction='ltr';x.fillStyle='rgba(255,255,255,.8)';x.font=`600 ${10*S}px ${FF}`;x.fillText(ds,M,cy+20*S);x.direction='rtl';x.textAlign='right';
   const FB=34*S;x.fillStyle='#0f3a52';x.fillRect(0,PH-FB,PW,FB);x.fillStyle=gl;x.fillRect(0,PH-FB-2*S,PW,2*S);
@@ -34,11 +34,11 @@ window.prtAns2=async function(m,btn){if(!m)return;const lab=btn?btn.textContent:
   x.fillStyle='#f3f7fa';x.strokeStyle='#c9a24a';x.lineWidth=1.2*S;x.beginPath();if(x.roundRect)x.roundRect(M,top,MW,bx,10*S);else x.rect(M,top,MW,bx);x.fill();x.stroke();
   const qx=M+12*S,qy=top+12*S,u=qs/QRN;x.fillStyle='#fff';x.fillRect(qx-3*S,qy-3*S,qs+6*S,qs+6*S);x.fillStyle='#0f3a52';for(let r=0;r<QRN;r++)for(let c=0;c<QRN;c++)if(b[r*QRN+c]==='1')x.fillRect(qx+c*u,qy+r*u,u+.6,u+.6);
   x.direction='rtl';x.textAlign='right';x.fillStyle='#0f3a52';x.font=`800 ${14*S}px ${FF}`;x.fillText('للمزيد من الإجابات وآخر التحديثات',PW-M-14*S,top+32*S);
-  x.fillStyle='#333';x.font=`500 ${11*S}px ${FF}`;x.fillText('امسح الرمز بكاميرا الجوال، أو اضغط هنا لفتح البوصلة',PW-M-14*S,top+54*S);
-  x.fillStyle='#8a6a2a';x.font=`700 ${10.5*S}px ${FF}`;x.fillText('بوصلة الموارد البشرية · المديرية العامة للتعليم بمحافظة الوسطى',PW-M-14*S,top+76*S);
+  x.fillStyle='#333';x.font=`500 ${11*S}px ${FF}`;x.fillText('امسح الرمز بكاميرا الجوال، أو اضغط هنا لفتح النافذة',PW-M-14*S,top+54*S);
+  x.fillStyle='#8a6a2a';x.font=`700 ${10.5*S}px ${FF}`;x.fillText('نافذة الموارد البشرية · المديرية العامة للتعليم بمحافظة الوسطى',PW-M-14*S,top+76*S);
   QRBOX={p:pages.length,top:top/S,h:bx/S};y=top+bx+6*S;}pages.push(cv);
  const pj=[];for(const p of pages){const bl=await new Promise(r=>p.toBlob(r,'image/jpeg',.88));pj.push({j:new Uint8Array(await bl.arrayBuffer()),w:p.width,h:p.height});}
- const fd0=m.querySelector('.favb');const url='https://alwusta-edu.github.io/bawsala/'+(fd0&&fd0.dataset.fid?'?a='+encodeURIComponent(fd0.dataset.fid):'');const Hp=841.92,lr=[{p:'all',x:0,y:0,x2:595.32,y2:34}];if(QRBOX)lr.push({p:QRBOX.p,x:46,y:Hp-QRBOX.top-QRBOX.h,x2:549,y2:Hp-QRBOX.top});const blob=pdfPages(pj,{url,r:lr}),fn=((ttl||'إجابة البوصلة').replace(/[\\/:*?"<>|]/g,'').slice(0,60))+'.pdf';
+ const fd0=m.querySelector('.favb');const url='https://alwusta-edu.github.io/bawsala/'+(fd0&&fd0.dataset.fid?'?a='+encodeURIComponent(fd0.dataset.fid):'');const Hp=841.92,lr=[{p:'all',x:0,y:0,x2:595.32,y2:34}];if(QRBOX)lr.push({p:QRBOX.p,x:46,y:Hp-QRBOX.top-QRBOX.h,x2:549,y2:Hp-QRBOX.top});const blob=pdfPages(pj,{url,r:lr}),fn=((ttl||'إجابة النافذة').replace(/[\\/:*?"<>|]/g,'').slice(0,60))+'.pdf';
  let done=false;try{const f=new File([blob],fn,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:fn});done=true;}}catch(e){if(e&&e.name==='AbortError')done=true;}
  if(!done){const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);}
  if(btn){btn.textContent='✓ تم تجهيز الملف';setTimeout(()=>{btn.textContent=lab;},2500);}}catch(e){if(btn){btn.textContent='تعذّر التجهيز، حاول مرة أخرى';setTimeout(()=>{btn.textContent=lab;},2500);}}}
