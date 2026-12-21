@@ -1,7 +1,7 @@
 // بوصلة الموارد البشرية: حفظ الموقع في الجوال ليعمل بدون إنترنت
-var C='bawsala-v1';
+var C='bawsala-v2';
 self.addEventListener('install',function(e){self.skipWaiting();});
-self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){
   var r=e.request;if(r.method!=='GET')return;
   var u=new URL(r.url);if(u.origin!==self.location.origin)return;
